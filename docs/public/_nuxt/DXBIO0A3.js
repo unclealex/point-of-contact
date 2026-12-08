@@ -1,0 +1,2 @@
+//# allFunctionsCalledOnLoad
+import{t as e}from"./xrvrZUQ7.js";import{B as t,F as n,Y as r,ht as i,k as a,q as o}from"#entry";var s={class:`tags`},c=t({__name:`ProfileTopics`,props:{topics:{}},setup(e){return(t,c)=>(o(),n(`div`,s,[(o(!0),n(a,null,r(e.topics,e=>(o(),n(`span`,{key:e,class:`tag`},i(e),1))),128))]))}}),l=e({default:()=>u}),u=Object.assign(c,{__name:`ProfileTopics`});export{l as n,u as t};

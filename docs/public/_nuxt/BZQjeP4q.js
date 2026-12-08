@@ -1,0 +1,1 @@
+import{F as e,X as t,q as n}from"#entry";import{t as r}from"./BmP83cE4.js";var i={};function a(r,i){return n(),e(`ul`,null,[t(r.$slots,`default`)])}var o=Object.assign(r(i,[[`render`,a]]),{__name:`ProseUl`});export{o as default};

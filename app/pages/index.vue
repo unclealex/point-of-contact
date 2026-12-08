@@ -1,0 +1,141 @@
+<script setup lang="ts">
+definePageMeta({ layout: 'site', alias: '/index.html' })
+useSeoMeta({
+  title: 'Начинающие гештальт-терапевты — Точка контакта',
+  description: 'Каталог начинающих гештальт-терапевтов МИГИП. Найдите специалиста по теме, формату и стоимости встречи и договоритесь о записи напрямую.',
+})
+useCanonical('/')
+
+const { data: psychologists, error } = await useAsyncData('psychologists:catalog', () =>
+  queryCollection('psychologists')
+    .select('path', 'title', 'photo', 'status', 'summary', 'price', 'duration', 'formats', 'topics')
+    .order('title', 'ASC')
+    .all(),
+)
+
+if (error.value) {
+  throw error.value
+}
+
+const name = ref('')
+const format = ref('')
+const maxPrice = ref<number | ''>('')
+const topic = ref('')
+
+const topics = computed(() => [...new Set(psychologists.value?.flatMap(person => person.topics))])
+
+const filteredPsychologists = computed(() => {
+  const nameQuery = name.value.trim().toLowerCase()
+
+  return (psychologists.value ?? []).filter(person =>
+    person.title.toLowerCase().includes(nameQuery)
+    && (!format.value || person.formats.some(value => value === format.value))
+    && (maxPrice.value === '' || person.price <= maxPrice.value)
+    && (!topic.value || person.topics.includes(topic.value)),
+  )
+})
+
+const specialistForms = {
+  one: 'специалист',
+  few: 'специалиста',
+  many: 'специалистов',
+  other: 'специалистов',
+  zero: 'специалистов',
+  two: 'специалиста',
+}
+const pluralRules = new Intl.PluralRules('ru-RU')
+const resultCount = computed(() => {
+  const count = filteredPsychologists.value.length
+  if (count === 0) return 'Специалисты не найдены'
+
+  const plural = pluralRules.select(count)
+  return `${plural === 'one' ? 'Найден' : 'Найдено'} ${count} ${specialistForms[plural]}`
+})
+</script>
+
+<template>
+  <section class="intro">
+    <div class="wrap">
+      <div class="crumb">Главная / Специалисты</div>
+      <h1>Начинающие гештальт-терапевты</h1>
+      <p>Индивидуальные встречи со студентами третьего года обучения МИГИП. Работа в рамках учебной практики с супервизионной поддержкой. Выберите специалиста и договоритесь о встрече напрямую.</p>
+      <a class="button" href="#catalog">Выбрать специалиста</a>
+    </div>
+  </section>
+
+  <main id="catalog" class="wrap">
+    <h2>Каталог специалистов</h2>
+    <div class="filters">
+      <label>
+        Имя
+        <input v-model="name" placeholder="Поиск по имени">
+      </label>
+      <label>
+        Формат
+        <select v-model="format">
+          <option value="">Все</option>
+          <option>Онлайн</option>
+          <option>Очно</option>
+        </select>
+      </label>
+      <label>
+        Стоимость до, ₽
+        <input v-model.number="maxPrice" type="number" min="0" placeholder="Любая">
+      </label>
+      <label>
+        Тема
+        <select v-model="topic">
+          <option value="">Все темы</option>
+          <option v-for="item in topics" :key="item">{{ item }}</option>
+        </select>
+      </label>
+    </div>
+
+    <p class="muted" aria-live="polite">{{ resultCount }}</p>
+
+    <article v-for="person in filteredPsychologists" :key="person.path" class="person">
+      <NuxtLink :to="person.path">
+        <img :src="person.photo" :alt="person.title">
+      </NuxtLink>
+      <div>
+        <h3><NuxtLink :to="person.path">{{ person.title }}</NuxtLink></h3>
+        <p class="muted">{{ person.status }}</p>
+        <p>{{ person.summary }}</p>
+        <p>{{ formatMeetingFormats(person.formats) }}</p>
+        <ProfileTopics :topics="person.topics" />
+      </div>
+      <div class="actions">
+        <div class="price">{{ formatPrice(person.price) }}</div>
+        <p class="muted">{{ person.duration }}</p>
+        <NuxtLink class="button" :to="person.path">Подробнее</NuxtLink>
+      </div>
+    </article>
+  </main>
+
+  <section class="wrap section" id="about">
+    <h2>О проекте</h2>
+    <p>Мы — студенты программы подготовки гештальт-терапевтов МИГИП. Объединились, чтобы развивать практику и дать возможность людям обратиться за психологической поддержкой на доступных условиях.</p>
+    <p>Для завершения обучения нам необходимо представить три учебных кейса — описания и анализ работы продолжительностью не менее десяти встреч. Возможность использования материала обсуждается заранее и требует отдельного добровольного согласия клиента. Клиент вправе завершить встречи в любой момент.</p>
+  </section>
+
+  <section class="wrap section" id="gestalt">
+    <h2>Что такое гештальт-терапия</h2>
+    <p>Это подход, который помогает лучше понимать свои чувства, потребности и реакции, замечать привычные способы строить отношения и искать новые способы справляться с трудностями. На встречах можно обсуждать текущие события, прошлый опыт и то, что происходит в разговоре с терапевтом.</p>
+  </section>
+
+  <section class="wrap section" id="faq">
+    <h2>Частые вопросы</h2>
+    <details>
+      <summary>Обязательно ли посещать десять встреч?</summary>
+      <p>Нет. Мы заинтересованы в регулярной работе, но решение о продолжении остаётся за вами.</p>
+    </details>
+    <details>
+      <summary>Что такое супервизия?</summary>
+      <p>Обсуждение профессиональной работы с более опытным специалистом с соблюдением конфиденциальности.</p>
+    </details>
+    <details>
+      <summary>Как записаться?</summary>
+      <p>Откройте анкету и напишите специалисту напрямую, чтобы согласовать время и условия.</p>
+    </details>
+  </section>
+</template>

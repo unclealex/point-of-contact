@@ -1,0 +1,1 @@
+import{B as e,F as t,X as n,mt as r,q as i}from"#entry";import{t as a}from"./BmP83cE4.js";var o=Object.assign(a(e({__name:`Alert`,props:{color:{type:String,default:`orange`}},setup(e){return(a,o)=>(i(),t(`div`,{class:`alert`,style:r({"border-color":e.color})},[n(a.$slots,`default`,{},void 0,!0)],4))}}),[[`__scopeId`,`data-v-46dbbe98`]]),{__name:`Alert`});export{o as default};

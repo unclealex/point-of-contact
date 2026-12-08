@@ -1,0 +1,2 @@
+//# allFunctionsCalledOnLoad
+import{dt as e,h as t,t as n}from"#entry";function r(e){try{let t=new URL(e);if(t.protocol===`https:`||t.protocol===`http:`)return t.origin}catch{return}}function i(i){let{siteUrl:a}=t().public,o=r(a);o&&n(()=>({link:[{rel:`canonical`,href:new URL(e(i),o).href}]}))}var a=new Intl.NumberFormat(`ru-RU`,{style:`currency`,currency:`RUB`,maximumFractionDigits:0});function o(e){return a.format(e)}function s(e){return[`Онлайн`,`Очно`].filter(t=>e.includes(t)).map((e,t)=>t===0?e:e.toLowerCase()).join(` и `)}export{o as n,i as r,s as t};

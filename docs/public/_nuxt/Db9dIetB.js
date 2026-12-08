@@ -1,0 +1,2 @@
+//# allFunctionsCalledOnLoad
+import{B as e,N as t,P as n,d as r,et as i,ft as a,q as o,u as s}from"#entry";import{o as c,t as l}from"./BKHuNgyM.js";import{t as u}from"./CsHP2SoH.js";var d=e({__name:`[...slug]`,async setup(e){let d,f,p=s(),{data:m}=([d,f]=i(()=>c(`page-`+p.path,()=>l(`content`).path(p.path).first(),`$BPopkF1nvN`)),d=await d,f(),d);if(!m.value)throw r({statusCode:404,statusMessage:`Page not found`,fatal:!0});return(e,r)=>a(m)?(o(),t(u,{key:0,value:a(m)},null,8,[`value`])):n(``,!0)}});export{d as default};
