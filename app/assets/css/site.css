@@ -90,35 +90,73 @@ p {
 }
 
 .intro .wrap {
-  display: grid;
-  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
-  grid-template-areas: 'heading details' 'action details';
-  align-content: start;
-  gap: 24px clamp(24px, 5vw, 72px);
+  position: relative;
+  isolation: isolate;
   padding-block: clamp(40px, 6vw, 76px);
 }
 
-.intro h1 {
-  grid-area: heading;
-  max-width: 24ch;
-  margin: 0;
-  color: #193b35;
-  font-size: clamp(32px, 4.5vw, 56px);
-  text-wrap: balance;
+.intro-copy {
+  max-width: min(68%, 710px);
 }
 
-.intro-details {
-  grid-area: details;
-  align-self: end;
-  margin: clamp(24px, 5vw, 64px) 0 0;
+.intro h1 {
+  margin: 0;
+  color: #193b35;
+  font-size: clamp(32px, 3.7vw, 48px);
+}
+
+.intro-copy p {
+  max-width: 54ch;
+  margin: 0 0 16px;
   color: #345752;
-  font-size: clamp(16px, 1.8vw, 19px);
+}
+
+.intro-copy .intro-subtitle {
+  margin: 10px 0 8px;
+  color: #193b35;
+  font-size: clamp(18px, 2vw, 22px);
+  font-weight: 600;
 }
 
 .intro .button {
-  grid-area: action;
-  place-self: start;
   border-radius: 8px;
+}
+
+.intro-art {
+  position: absolute;
+  z-index: -1;
+  inset-inline-end: 28px;
+  inset-block-start: 50%;
+  width: 43%;
+  isolation: isolate;
+  aspect-ratio: 3 / 2;
+  transform: translateY(-50%);
+  mask-image: linear-gradient(to right, transparent, #000 38%);
+}
+
+.intro-art::before,
+.intro-art::after {
+  position: absolute;
+  width: 56%;
+  height: 72%;
+  content: '';
+  mix-blend-mode: multiply;
+}
+
+.intro-art::before {
+  top: 8%;
+  left: 8%;
+  border-radius: 62% 38% 56% 44% / 58% 54% 46% 42%;
+  background: linear-gradient(145deg, #8ed0b7c9, #b9e6d761 76%, #b9e6d700);
+  transform: rotate(-15deg);
+}
+
+.intro-art::after {
+  right: 7%;
+  bottom: 6%;
+  border-radius: 47% 53% 43% 57% / 49% 46% 54% 51%;
+  background: linear-gradient(135deg, #53b1abbb, #81c9c57a 61%, #81c9c500);
+  transform: rotate(12deg);
 }
 
 .filters {
@@ -308,14 +346,12 @@ button:focus-visible {
 }
 
 @media (max-width: 750px) {
-  .intro .wrap {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-areas: 'heading' 'details' 'action';
-    gap: 20px;
+  .intro-copy {
+    max-width: none;
   }
 
-  .intro-details {
-    margin-top: 0;
+  .intro-art {
+    display: none;
   }
 
   .filters {
