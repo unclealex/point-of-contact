@@ -29,10 +29,14 @@ header .wrap {
 }
 
 .logo {
-  font-size: 25px;
-  font-weight: bold;
-  text-decoration: none;
-  color: #237f79;
+  width: 196px;
+  max-width: 100%;
+}
+
+.logo img {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 
 nav {
@@ -79,12 +83,42 @@ p {
 }
 
 .intro {
-  background: linear-gradient(115deg, #e5f5e8, #e3f7f8);
+  background:
+    radial-gradient(ellipse at top center, #ccece6, transparent 68%),
+    linear-gradient(115deg, #edf7ec, #e3f7f8);
   border-bottom: 1px solid #cce8e4;
 }
 
-.intro p {
-  max-width: 850px;
+.intro .wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  grid-template-areas: 'heading details' 'action details';
+  align-content: start;
+  gap: 24px clamp(24px, 5vw, 72px);
+  padding-block: clamp(40px, 6vw, 76px);
+}
+
+.intro h1 {
+  grid-area: heading;
+  max-width: 24ch;
+  margin: 0;
+  color: #193b35;
+  font-size: clamp(32px, 4.5vw, 56px);
+  text-wrap: balance;
+}
+
+.intro-details {
+  grid-area: details;
+  align-self: end;
+  margin: clamp(24px, 5vw, 64px) 0 0;
+  color: #345752;
+  font-size: clamp(16px, 1.8vw, 19px);
+}
+
+.intro .button {
+  grid-area: action;
+  place-self: start;
+  border-radius: 8px;
 }
 
 .filters {
@@ -206,13 +240,56 @@ summary {
   font-weight: bold;
 }
 
-footer {
-  background: #246560;
-  color: white;
+.site-footer {
+  border-top: 1px solid #38635c;
+  background: linear-gradient(115deg, #193b35, #142e30);
+  color: #edf6f3;
 }
 
-footer a {
-  color: white;
+.site-footer > .wrap {
+  padding-block: clamp(42px, 5vw, 64px);
+}
+
+.footer-content {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px 48px;
+}
+
+.footer-nav {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 28px;
+}
+
+.footer-nav a {
+  color: #e1f6f0;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: #8bc5b7;
+  text-underline-offset: 4px;
+}
+
+.footer-nav a:hover {
+  text-decoration-color: currentColor;
+}
+
+.footer-note {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px 20px;
+  margin-top: 22px;
+  padding-top: 12px;
+  border-top: 1px solid #50766d;
+  color: #d2e6df;
+}
+
+.footer-disclosures {
+  display: grid;
+  gap: 4px;
 }
 
 .crumb {
@@ -231,6 +308,16 @@ button:focus-visible {
 }
 
 @media (max-width: 750px) {
+  .intro .wrap {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: 'heading' 'details' 'action';
+    gap: 20px;
+  }
+
+  .intro-details {
+    margin-top: 0;
+  }
+
   .filters {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
