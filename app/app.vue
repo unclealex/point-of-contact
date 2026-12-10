@@ -13,6 +13,7 @@ useHead({
 
 <template>
   <NuxtRouteAnnouncer />
+  <Plausible />
   <NuxtLayout>
     <NuxtPage />
   </NuxtLayout>
