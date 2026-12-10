@@ -57,7 +57,7 @@ const metaDisclaimer = computed(() => getMetaDisclaimer(profile.value?.socials ?
           class="excluded-topics"
           aria-labelledby="excluded-topics-heading"
         >
-          <h2 id="excluded-topics-heading">С чем я не работаю</h2>
+          <h2 id="excluded-topics-heading">На настоящий момент я не работаю</h2>
           <ul>
             <li v-for="topic in profile.excludedTopics" :key="topic">{{ topic }}</li>
           </ul>
@@ -68,20 +68,27 @@ const metaDisclaimer = computed(() => getMetaDisclaimer(profile.value?.socials ?
 </template>
 
 <style scoped>
-.excluded-topics {
-  margin-top: 24px;
-  padding: 18px 20px;
-  border-inline-start: 4px solid #9c6a49;
-  background: #faf4ef;
-}
-
-.excluded-topics h2 {
-  margin: 0 0 10px;
-  color: #69452e;
-}
-
 .excluded-topics ul {
-  margin: 0;
-  padding-inline-start: 20px;
+  display: grid;
+  gap: 8px;
+  margin: 12px 0 18px;
+  padding: 0;
+  list-style: none;
+}
+
+.excluded-topics li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.excluded-topics li::before {
+  content: '';
+  flex: none;
+  width: 0.4em;
+  height: 0.4em;
+  margin-top: 0.4em;
+  border: 2px solid #7fbdb4;
+  border-radius: 50%;
 }
 </style>
