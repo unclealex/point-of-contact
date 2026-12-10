@@ -16,6 +16,10 @@ topics:
 excludedTopics:
   - Работа с зависимостями
   - Семейная терапия
+socials:
+  # Пример ссылки для проверки сноски про Meta
+  - network: instagram
+    url: https://www.instagram.com/example
 ---
 
 ## О себе

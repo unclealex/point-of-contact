@@ -26,6 +26,9 @@ telegram: https://t.me/Vazhenina_Katya
 phone:
   number: '+79057870055'
   label: '+7 905 787-00-55'
+socials:
+  - network: telegram
+    url: https://t.me/mom_gestalt
 ---
 
 ## О себе

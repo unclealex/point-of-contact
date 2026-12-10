@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { getMetaDisclaimer } from '#shared/utils/socials'
+
 definePageMeta({
   layout: 'site',
   key: route => route.path,
@@ -22,6 +24,8 @@ useSeoMeta({
   robots: () => profile.value?.noindex ? 'noindex' : undefined,
 })
 useCanonical(() => profile.value?.path ?? path)
+
+const metaDisclaimer = computed(() => getMetaDisclaimer(profile.value?.socials ?? []))
 </script>
 
 <template>
@@ -30,15 +34,19 @@ useCanonical(() => profile.value?.path ?? path)
     <h1>{{ profile.title }}</h1>
 
     <div class="profile">
-      <aside>
-        <img :src="profile.photo" :alt="profile.title">
-        <div class="price">{{ formatPrice(profile.price) }}</div>
-        <p>{{ profile.duration }} · {{ formatMeetingFormats(profile.formats).toLowerCase() }}</p>
-        <a v-if="profile.telegram" class="button" :href="profile.telegram">Написать в Telegram</a>
-        <a v-if="profile.phone" class="button outline" :href="`tel:${profile.phone.number}`">
-          {{ profile.phone.label }}
-        </a>
-      </aside>
+      <div class="profile-sidebar">
+        <aside>
+          <img :src="profile.photo" :alt="profile.title">
+          <div class="price">{{ formatPrice(profile.price) }}</div>
+          <p>{{ profile.duration }} · {{ formatMeetingFormats(profile.formats).toLowerCase() }}</p>
+          <a v-if="profile.telegram" class="button" :href="profile.telegram">Написать в Telegram</a>
+          <a v-if="profile.phone" class="button outline" :href="`tel:${profile.phone.number}`">
+            {{ profile.phone.label }}
+          </a>
+          <SocialLinks v-if="profile.socials?.length" :socials="profile.socials" />
+        </aside>
+        <p v-if="metaDisclaimer" class="socials-note">{{ metaDisclaimer }}</p>
+      </div>
 
       <div>
         <p class="muted">{{ profile.status }}</p>

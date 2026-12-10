@@ -252,16 +252,57 @@ select {
   gap: 48px;
 }
 
+.profile-sidebar {
+  align-self: start;
+}
+
 .profile aside {
   background: #f0f8f6;
   border-top: 4px solid #55b8ad;
   padding: 20px;
-  align-self: start;
 }
 
 .profile aside a {
   display: block;
   margin: 10px 0;
+}
+
+.socials {
+  margin-top: 20px;
+}
+
+.socials-title {
+  margin: 0 0 10px;
+  color: #246560;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.socials-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.profile aside .socials-links a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  margin: 0;
+  color: #237f79;
+}
+
+.profile aside .socials-links a:hover {
+  color: #193b35;
+}
+
+.socials-note {
+  margin: 10px 0 0;
+  color: #666;
+  font-size: 12px;
+  line-height: 1.4;
 }
 
 .section {
@@ -369,7 +410,7 @@ button:focus-visible {
     grid-template-columns: minmax(0, 1fr);
     gap: 20px;
   }
-  .profile aside {
+  .profile-sidebar {
     max-width: 340px;
   }
   .wrap {

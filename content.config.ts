@@ -1,4 +1,5 @@
 import { defineCollection, defineContentConfig, z } from '@nuxt/content'
+import { socialNetworks } from './shared/utils/socials'
 
 export default defineContentConfig({
   collections: {
@@ -24,6 +25,10 @@ export default defineContentConfig({
           number: z.string(),
           label: z.string(),
         }).optional(),
+        socials: z.array(z.object({
+          network: z.enum(socialNetworks),
+          url: z.string().url(),
+        })).optional(),
       }),
     }),
   },
